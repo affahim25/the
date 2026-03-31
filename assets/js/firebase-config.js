@@ -1,15 +1,15 @@
-// Replace with your real credentials before production use.
-export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyBz0efdcBsxWCkp96AfGmkhnyEOf6IfhiI",
+  authDomain: "the-1b83a.firebaseapp.com",
+  databaseURL: "https://the-1b83a-default-rtdb.firebaseio.com",
+  projectId: "the-1b83a",
+  storageBucket: "the-1b83a.firebasestorage.app",
+  messagingSenderId: "1007629672636",
+  appId: "1:1007629672636:web:9d891961d45f86ac16f0b9",
+  measurementId: "G-L7FK5VPMKD"
 };
 
-export const cloudinaryConfig = {
-  cloudName: "YOUR_CLOUD_NAME",
-  uploadPreset: "YOUR_UNSIGNED_PRESET",
-  folder: "daily-anirban"
+const cloudinaryConfig = {
+  cloudName: "417497513335164",
+  uploadPreset: "pph7pcvv"
 };
