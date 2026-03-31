@@ -28,8 +28,23 @@
       <section class="page-hero section-block">
         <div class="section-head"><h2 id="categoryTitle">Category</h2></div>
         <p id="categoryDescription"></p>
+        <form id="categorySearchForm" class="search-row">
+          <input id="categorySearchInput" class="input" placeholder="Search inside this category..." />
+          <select id="categorySortFilter">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title_asc">Title A-Z</option>
+            <option value="title_desc">Title Z-A</option>
+          </select>
+          <button type="submit">Apply</button>
+          <button type="button" class="alt" id="categoryClearBtn">Reset</button>
+        </form>
+        <p id="categoryResultSummary" class="result-summary"></p>
       </section>
-      <section class="section-block"><div id="categoryGrid" class="news-grid"></div></section>
+      <section class="section-block">
+        <div id="relatedCategories" class="category-chip-row"></div>
+        <div id="categoryGrid" class="news-grid"></div>
+      </section>
     </main>
     <script type="module" src="assets/js/category.js"></script>
 

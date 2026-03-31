@@ -90,6 +90,7 @@ iframe { width: 100%; border: 0; }
 .map-frame { min-height: 320px; border-radius: 18px; }
 .page-hero { margin-top: 24px; padding: 24px; }
 .search-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+.result-summary { margin: 14px 0 0; color: var(--muted); font-weight: 600; }
 .input, select, textarea, input { width: 100%; border: 1px solid rgba(106,69,55,.24); background: #fffdf9; border-radius: 12px; padding: 12px 14px; font: inherit; }
 textarea { min-height: 130px; resize: vertical; }
 button { border: 0; background: var(--brown-deep); color: white; border-radius: 12px; padding: 12px 18px; font: inherit; font-weight: 700; cursor: pointer; }
@@ -181,6 +182,8 @@ code { background: rgba(106,69,55,.08); padding: 2px 6px; border-radius: 8px; }
 .live-lead-card p, .live-feed-item p { margin:0; color:var(--muted); line-height:1.7; }
 .live-timestamp { margin-top:14px; color:var(--brown); font-size:.9rem; font-weight:700; }
 .live-feed-list { display:grid; gap:14px; }
+.pagination-row { display:flex; justify-content:center; align-items:center; gap:12px; margin-top: 20px; flex-wrap: wrap; }
+.pagination-label { font-weight: 700; color: var(--brown-deep); }
 @media (max-width: 1024px) { .live-wire-layout { grid-template-columns: 1fr; } }
 
 @media (max-width: 900px) {

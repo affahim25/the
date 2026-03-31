@@ -31,10 +31,21 @@
         <form id="newsSearchForm" class="search-row">
           <input id="searchInput" class="input" placeholder="Search by title, keyword, author..." />
           <select id="categoryFilter"></select>
+          <select id="sortFilter">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="title_asc">Title A-Z</option>
+            <option value="title_desc">Title Z-A</option>
+          </select>
           <button type="submit">Search</button>
+          <button type="button" class="alt" id="clearFiltersBtn">Clear</button>
         </form>
+        <p id="resultSummary" class="result-summary">Loading stories...</p>
       </section>
-      <section class="section-block"><div id="newsGrid" class="news-grid"></div></section>
+      <section class="section-block">
+        <div id="newsGrid" class="news-grid"></div>
+        <div id="newsPagination" class="pagination-row"></div>
+      </section>
     </main>
     <script type="module" src="assets/js/news-list.js"></script>
 
