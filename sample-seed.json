@@ -1,0 +1,25 @@
+{
+  "site/home": {
+    "title": "The Daily Anirban",
+    "subtitle": "Department of Mass Communication and Journalism",
+    "slogan": "INFORM. INSPIRE. INFLUENCE.",
+    "breakingText": "Student newsroom updates will appear here.",
+    "leftTitle": "The New Generation of DUMCJ",
+    "centerTitle": "অনির্বাণ",
+    "rightTitle": "The Legacy of Dhaka University",
+    "headerLogoImage": "",
+    "centerLogoImage": ""
+  },
+  "site/about": {
+    "history": "Department history...",
+    "mission": "Mission text...",
+    "vision": "Vision text..."
+  },
+  "site/contact": {
+    "email": "dailyanirban@example.com",
+    "phone": "+880 1700 000000",
+    "address": "Department of Mass Communication and Journalism, University of Dhaka",
+    "facebook": "https://facebook.com/",
+    "mapEmbed": "https://www.google.com/maps?q=Dhaka%20University&output=embed"
+  }
+}

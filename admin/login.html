@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login | The Daily Anirban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card section-block">
+      <h1>The Daily Anirban</h1>
+      <p class="small-note">Firebase config না দিলে demo mode-এ login করতে পারবে। Demo login: <strong>admin@example.com</strong> / <strong>123456</strong></p>
+      <div id="status" class="status"></div>
+      <form id="loginForm" class="form-grid one">
+        <div><label>Email</label><input id="email" type="email" required value="admin@example.com" /></div>
+        <div><label>Password</label><input id="password" type="password" required value="123456" /></div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button type="submit">Login</button>
+          <button type="button" class="alt" id="registerBtn">Create account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script type="module" src="js/admin-auth.js"></script>
+</body>
+</html>

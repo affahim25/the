@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard | The Daily Anirban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <h2>The Daily Anirban</h2>
+      <a href="#overview">Overview</a>
+      <a href="#home">Home Content</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#categories">Categories</a>
+      <a href="#news">News</a>
+      <a href="#liveupdates">Live Updates</a>
+      <a href="#members">Editorial Members</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#videos">Videos</a>
+      <a href="#notices">Notices</a>
+      <a href="#" id="resetDemoBtn">Reset Demo Data</a>
+      <a href="#" id="logoutBtn">Logout</a>
+      <a href="../index.html" target="_blank">Open Site</a>
+    </aside>
+    <main class="admin-main">
+      <div id="status" class="status"></div>
+
+      <section id="overview" class="admin-card">
+        <h2>Overview</h2>
+        <div class="form-grid">
+          <div><strong>Total News:</strong> <span id="totalNews">0</span></div>
+          <div><strong>Total Categories:</strong> <span id="totalCategories">0</span></div>
+          <div><strong>Total Members:</strong> <span id="totalMembers">0</span></div>
+          <div><strong>Total Gallery:</strong> <span id="totalGallery">0</span></div>
+          <div><strong>Total Videos:</strong> <span id="totalVideos">0</span></div>
+          <div><strong>Total Notices:</strong> <span id="totalNotices">0</span></div>
+        </div>
+      </section>
+
+      <section id="home" class="admin-card">
+        <h2>Home Content</h2>
+        <p class="small-note">This admin panel is fully in English. Image fields support direct Cloudinary upload when your cloud name and unsigned upload preset are added in <code>assets/js/firebase-config.js</code>.</p>
+        <form id="homeForm" class="form-grid">
+          <div><label>Site Title (admin label only)</label><input id="home_title" required /></div>
+          <div><label>Subtitle</label><input id="home_subtitle" required /></div>
+          <div><label>Slogan</label><input id="home_slogan" required /></div>
+          <div><label>Breaking Text</label><input id="home_breakingText" /></div>
+
+          <div>
+            <label>Header Logo Image URL</label>
+            <input id="home_headerLogoImage" placeholder="https://..." />
+            <button type="button" class="alt upload-btn" data-upload-target="home_headerLogoImage" data-upload-folder="branding">Upload to Cloudinary</button>
+          </div>
+          <div><label>Header Logo Local File</label><input id="home_headerLogoUpload" type="file" accept="image/*" /></div>
+
+          <div><label>Left Title</label><input id="home_leftTitle" /></div>
+          <div><label>Center Title (admin label only)</label><input id="home_centerTitle" /></div>
+
+          <div>
+            <label>Center Logo Image URL</label>
+            <input id="home_centerLogoImage" placeholder="https://..." />
+            <button type="button" class="alt upload-btn" data-upload-target="home_centerLogoImage" data-upload-folder="branding">Upload to Cloudinary</button>
+          </div>
+          <div><label>Center Logo Local File</label><input id="home_centerLogoUpload" type="file" accept="image/*" /></div>
+
+          <div class="full"><label>Left Text</label><textarea id="home_leftText"></textarea></div>
+          <div class="full"><label>Center Text</label><textarea id="home_centerText"></textarea></div>
+
+          <div><label>Right Title</label><input id="home_rightTitle" /></div>
+          <div>
+            <label>Group Image URL</label>
+            <input id="home_groupImage" />
+            <button type="button" class="alt upload-btn" data-upload-target="home_groupImage" data-upload-folder="home">Upload to Cloudinary</button>
+          </div>
+          <div>
+            <label>Legacy Image URL</label>
+            <input id="home_legacyImage" />
+            <button type="button" class="alt upload-btn" data-upload-target="home_legacyImage" data-upload-folder="home">Upload to Cloudinary</button>
+          </div>
+          <div class="full"><label>Right Text</label><textarea id="home_rightText"></textarea></div>
+          <div class="full"><button type="submit">Save Home Content</button></div>
+        </form>
+      </section>
+
+      <section id="about" class="admin-card">
+        <h2>About</h2>
+        <form id="aboutForm" class="form-grid one">
+          <div><label>History</label><textarea id="about_history"></textarea></div>
+          <div><label>Mission</label><textarea id="about_mission"></textarea></div>
+          <div><label>Vision</label><textarea id="about_vision"></textarea></div>
+          <div><button type="submit">Save About</button></div>
+        </form>
+      </section>
+
+      <section id="contact" class="admin-card">
+        <h2>Contact</h2>
+        <form id="contactForm" class="form-grid">
+          <div><label>Email</label><input id="contact_email" type="email" /></div>
+          <div><label>Phone</label><input id="contact_phone" /></div>
+          <div><label>Address</label><input id="contact_address" /></div>
+          <div><label>Facebook Link</label><input id="contact_facebook" /></div>
+          <div class="full"><label>Google Map Embed URL</label><input id="contact_mapEmbed" /></div>
+          <div class="full"><button type="submit">Save Contact</button></div>
+        </form>
+      </section>
+
+      <section id="categories" class="admin-card">
+        <h2>Categories</h2>
+        <form id="categoryForm" class="form-grid">
+          <input type="hidden" id="category_id" />
+          <div><label>Name</label><input id="category_name" required /></div>
+          <div><label>Slug</label><input id="category_slug" placeholder="Auto-generated if left empty" /></div>
+          <div><label>Order</label><input id="category_order" type="number" value="1" /></div>
+          <div><label>Description</label><input id="category_description" /></div>
+          <div class="full"><button type="submit">Save Category</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Slug</th><th>Order</th><th>Action</th></tr></thead><tbody id="categoriesTable"></tbody></table></div>
+      </section>
+
+      <section id="news" class="admin-card">
+        <h2>News</h2>
+        <form id="newsForm" class="form-grid">
+          <input type="hidden" id="news_id" />
+          <div><label>Title</label><input id="news_title" required /></div>
+          <div><label>Slug</label><input id="news_slug" placeholder="Auto-generated if left empty" /></div>
+          <div><label>Author</label><input id="news_author" value="News Desk" /></div>
+          <div><label>Category</label><select id="news_category"></select></div>
+          <div>
+            <label>Cover Image URL</label>
+            <input id="news_coverImage" />
+            <button type="button" class="alt upload-btn" data-upload-target="news_coverImage" data-upload-folder="news">Upload to Cloudinary</button>
+          </div>
+          <div><label>Status</label><select id="news_status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          <div><label>Featured</label><select id="news_featured"><option value="false">No</option><option value="true">Yes</option></select></div>
+          <div><label>Video Embed URL</label><input id="news_embedUrl" /></div>
+          <div class="full"><label>Summary</label><textarea id="news_summary"></textarea></div>
+          <div class="full"><label>Full Article</label><textarea id="news_content"></textarea></div>
+          <div class="full"><button type="submit">Save News</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody id="newsTable"></tbody></table></div>
+      </section>
+
+      <section id="liveupdates" class="admin-card">
+        <h2>Live Updates</h2>
+        <form id="liveUpdateForm" class="form-grid">
+          <input type="hidden" id="live_id" />
+          <div><label>Headline</label><input id="live_headline" required /></div>
+          <div><label>Tag</label><input id="live_tag" value="Live" /></div>
+          <div><label>Order</label><input id="live_order" type="number" value="1" /></div>
+          <div><label>Status</label><select id="live_status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          <div class="full"><label>Short Update</label><textarea id="live_body"></textarea></div>
+          <div class="full"><button type="submit">Save Live Update</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Headline</th><th>Tag</th><th>Status</th><th>Action</th></tr></thead><tbody id="liveUpdatesTable"></tbody></table></div>
+      </section>
+
+      <section id="members" class="admin-card">
+        <h2>Editorial Members</h2>
+        <form id="memberForm" class="form-grid">
+          <input type="hidden" id="member_id" />
+          <div><label>Name</label><input id="member_name" required /></div>
+          <div><label>Role</label><input id="member_role" required /></div>
+          <div><label>Order</label><input id="member_order" type="number" value="1" /></div>
+          <div>
+            <label>Image URL</label>
+            <input id="member_imageUrl" />
+            <button type="button" class="alt upload-btn" data-upload-target="member_imageUrl" data-upload-folder="members">Upload to Cloudinary</button>
+          </div>
+          <div class="full"><button type="submit">Save Member</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Order</th><th>Action</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+      </section>
+
+      <section id="gallery" class="admin-card">
+        <h2>Gallery</h2>
+        <form id="galleryForm" class="form-grid">
+          <input type="hidden" id="gallery_id" />
+          <div><label>Title</label><input id="gallery_title" required /></div>
+          <div>
+            <label>Image URL</label>
+            <input id="gallery_imageUrl" />
+            <button type="button" class="alt upload-btn" data-upload-target="gallery_imageUrl" data-upload-folder="gallery">Upload to Cloudinary</button>
+          </div>
+          <div class="full"><button type="submit">Save Gallery Item</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Preview</th><th>Action</th></tr></thead><tbody id="galleryTable"></tbody></table></div>
+      </section>
+
+      <section id="videos" class="admin-card">
+        <h2>Videos</h2>
+        <form id="videoForm" class="form-grid">
+          <input type="hidden" id="video_id" />
+          <div><label>Title</label><input id="video_title" required /></div>
+          <div><label>Platform</label><select id="video_platform"><option value="youtube">YouTube</option><option value="facebook">Facebook</option></select></div>
+          <div class="full"><label>Video URL / Embed URL</label><input id="video_embedUrl" required /></div>
+          <div class="full"><button type="submit">Save Video</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Platform</th><th>Action</th></tr></thead><tbody id="videosTable"></tbody></table></div>
+      </section>
+
+      <section id="notices" class="admin-card">
+        <h2>Notices</h2>
+        <form id="noticeForm" class="form-grid">
+          <input type="hidden" id="notice_id" />
+          <div><label>Title</label><input id="notice_title" required /></div>
+          <div><label>Priority</label><select id="notice_priority"><option value="normal">Normal</option><option value="high">High</option></select></div>
+          <div class="full"><label>Body</label><textarea id="notice_body"></textarea></div>
+          <div class="full"><button type="submit">Save Notice</button></div>
+        </form>
+        <div class="table-wrap"><table><thead><tr><th>Title</th><th>Priority</th><th>Action</th></tr></thead><tbody id="noticesTable"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="js/admin-dashboard.js"></script>
+</body>
+</html>
